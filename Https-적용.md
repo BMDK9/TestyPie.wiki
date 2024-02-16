@@ -9,6 +9,13 @@
 
 * 채택 이유
   - 프로젝트의 최우선 고려사항은 `시간`
-  - Nginx에 대한 학습 시간이 필요
-  - 함께 사용하는 다른 AWS 서비스들과 쉽게 연동할 수 있다는 막연한 생각
-    + S3, RDS, EC2
+  - Nginx와 Reverse Proxy에 대한 학습 시간이 필요
+  - ACM의 편의성
+    + SSL/TLS 인증서와 키를 만들고 저장하고 갱신하는 복잡성 처리
+---
+### 3. 적용
+1. Route53에서 도메인 구입
+2. ACM에서 SSL 인증서 발급 및 호스팅 영역에 레코드 등록 
+3. Target group 생성 
+4. application load balancer 생성 및 security 정책 설정
+5. Route53의 domain A 레코드 변경
