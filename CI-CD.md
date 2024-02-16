@@ -1,11 +1,11 @@
-## CI/CD Tool 결정
+## 🧇CI/CD Tool 결정
 ### 1. CI/CD 도입 이유
 * 휴먼에러 최소화
 * 코드 통합의 자동화, 빠른 문제 발견
 * 배포 자동화를 통한 리소스 절약
 
 ---
-### 2. Jenkins vs GitAction
+### 2. Jenkins vs GitHub Action
 가장 많은 정보가 검색되는 두 가지를 비교  
 
 > ### Jenkins
@@ -16,14 +16,14 @@
 | 풍부한 레퍼런스 | 높은 진입장벽 |
 |  | 사용을 위한 추가적인 서버 |
 
-> ### GitAtion
+> ### GitHub Action
 | 장점 | 단점 |
 |:---:|:---:|
 | 쉬운 사용 | Jenkins 대비 낮은 수준의 확장성 & 자율성 |
 | 쉬운 Git 연동 | 통합이 제한된 몇몇 Tools |
 | 별도의 설치 필요 없음 | 부족한 레퍼런스 |
 
-### 3. GitAction 채택
+### 3. GitHub Action 채택
 1. 상황
 * 최우선 고려 사항은 `시간`
   - 초심자들로 구성된 팀
@@ -37,3 +37,105 @@
   - 필요한 레퍼런스는 충분했음
   - 제한되는 Tool이 없었음
   - 쉬운 난이도로 가장 중요한 자산인 `시간`을 아낄 수 있다고 판단
+---
+
+## 🧇CI 파이프라인
+1. PR이 올라오면 프로젝트를 Build 하고, `SpringBoot` 내의 `TestCode` 실행
+2. 1번 작업이 성공 시에만 Merge 될 수 있도록 함, `Git branch 보호 전략` 실행
+---
+
+## 🧇CD 파이프라인
+1. EC2 인스턴스 내부에 `Docker` 설치
+2. 소스코드 `Docker Image Build` 하여 `DockerHub`에 업로드
+3. EC2 인스턴스 내부의 Docker에서 2번에서 작성한 이미지를 다운로드(과정에 GitHub Actions `Secrets`에 작성한 `env파일` 읽음)
+4. 다운로드한 이미지를 `컨테이너`로 실행
+
+> ## GitHub Action Script 전문
+```
+name: Java CICD
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+permissions:
+  contents: read
+
+jobs:
+  push_to_registry:
+    name: Push to aws container registry
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v3
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v3
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      # gradle 캐싱
+      - name: Gradle Caching
+        uses: actions/cache@v3
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: ${{ runner.os }}-gradle-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
+          restore-keys: |
+            ${{ runner.os }}-gradle-
+
+      #gradlew 권한 추가
+      - name: Add permission
+        run: chmod +x gradlew
+
+      - name: make application-prod.properties
+        if: contains(github.ref, 'develop') || contains(github.ref, 'main')
+        run: |
+          cd ./src/main/resources
+          touch ./application-prod.properties
+          echo "${{ secrets.PROPERTIES_PROD }}" > ./application-prod.properties
+        shell: bash
+
+      # gradle build
+      - name: Build with Gradle
+        env:
+          SPRING_PROFILES_ACTIVE: prod
+        run: ./gradlew clean build --stacktrace
+        shell: bash
+
+      #도커 빌드 & 이미지 push
+      - name: Docker build & push to prod
+        if: contains(github.ref, 'develop') || contains(github.ref, 'main')
+        run: |
+          docker login -u ${{ secrets.DOCKER_ID }} -p ${{ secrets.DOCKER_PASSWORD }}
+          docker build -t testy-pie -f ./Dockerfile .
+          docker tag testy-pie:latest ${{ secrets.DOCKER_ID }}/testy-pie:latest
+          docker push ${{ secrets.DOCKER_ID }}/testy-pie:latest
+
+  pull_from_registry:
+    name: Connect server ssh and pull from container registry
+    needs: push_to_registry
+    runs-on: ubuntu-latest
+    steps:
+      #docker 이미지를 ec2 서버에 다운 실행
+      - name: Deploy to prod
+        if: contains(github.ref, 'develop') || contains(github.ref, 'main')
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ secrets.EC2_HOST_NAME }}
+          username: ${{ secrets.EC2_USER_NAME }}
+          key: ${{ secrets.EC2_PRIVATE_KEY }}
+          port: ${{ secrets.EC2_PORT }}
+          script: |
+            docker pull ${{ secrets.DOCKER_ID }}/testy-pie:latest
+            docker stop testy-pie
+            docker rm testy-pie
+            docker run -d --name testy-pie -p 8080:8080 ${{ secrets.DOCKER_ID }}/testy-pie
+            if docker images -f "dangling=true" -q | grep . > /dev/null; then
+              docker rmi $(docker images -f "dangling=true" -q)
+            fi
+```
