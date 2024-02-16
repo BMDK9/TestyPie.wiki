@@ -1,0 +1,12 @@
+### 기술적 의사결정
+---
+* [CI/CD](https://github.com/BMDK9/TestyPie/wiki/CI-CD)
+
+### 리팩토링
+---
+*[Scheduler 사용](https://github.com/BMDK9/TestyPie/wiki/Scheduler-%ED%99%9C%EC%9A%A9)
+*[Spotless 사용](https://github.com/BMDK9/TestyPie/wiki/Spotless-%EC%A0%81%EC%9A%A9)
+*[이미지 Resizing](https://github.com/BMDK9/TestyPie/wiki/%EC%9D%B4%EB%AF%B8%EC%A7%80-Resizing)
+
+### 트러블슈팅
+---
