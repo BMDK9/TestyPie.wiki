@@ -1,5 +1,7 @@
 ### 기술적 의사결정
 * [CI/CD](https://github.com/BMDK9/TestyPie/wiki/CI-CD)
+* [Https 적용](https://github.com/BMDK9/TestyPie/wiki/Https-%EC%A0%81%EC%9A%A9)
+* [CSR vs SSR](https://github.com/BMDK9/TestyPie/wiki/CSR-vs-SSR)
 * [Facade patten](https://github.com/BMDK9/TestyPie/wiki/Facade-patten)
 
 ### 리팩토링
