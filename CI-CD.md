@@ -1,4 +1,4 @@
-## 🧇CI/CD Tool 결정
+# 🧇CI/CD Tool 결정
 ### 1. CI/CD 도입 이유
 * 휴먼에러 최소화
 * 코드 통합의 자동화, 빠른 문제 발견
@@ -39,12 +39,12 @@
   - 쉬운 난이도로 가장 중요한 자산인 `시간`을 아낄 수 있다고 판단
 ---
 
-## 🧇CI 파이프라인
+# 🧇CI 파이프라인
 1. PR이 올라오면 프로젝트를 Build 하고, `SpringBoot` 내의 `TestCode` 실행
 2. 1번 작업이 성공 시에만 Merge 될 수 있도록 함, `Git branch 보호 전략` 실행
 ---
 
-## 🧇CD 파이프라인
+# 🧇CD 파이프라인
 1. EC2 인스턴스 내부에 `Docker` 설치
 2. 소스코드 `Docker Image Build` 하여 `DockerHub`에 업로드
 3. EC2 인스턴스 내부의 Docker에서 2번에서 작성한 이미지를 다운로드(과정에 GitHub Actions `Secrets`에 작성한 `env파일` 읽음)
