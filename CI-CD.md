@@ -1,11 +1,11 @@
 # 🧇CI/CD Tool 결정
-### 1. CI/CD 도입 배경
+## 1. CI/CD 도입 배경
 * 휴먼에러 최소화
 * 코드 통합의 자동화, 빠른 문제 발견
 * 배포 자동화를 통한 리소스 절약
 
 ---
-### 2. Jenkins vs GitHub Action
+## 2. Jenkins vs GitHub Action
 가장 많은 정보가 검색되는 두 가지를 비교  
 
 > ### Jenkins
@@ -23,7 +23,7 @@
 | 쉬운 Git 연동 | 통합이 제한된 몇몇 Tools |
 | 별도의 설치 필요 없음 | 부족한 레퍼런스 |
 
-### 3. GitHub Action 채택
+## 3. GitHub Action 채택
 1. 상황
 * 최우선 고려 사항은 `시간`
   - 초심자들로 구성된 팀
