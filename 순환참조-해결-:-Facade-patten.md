@@ -16,8 +16,91 @@
 | 쉬운 사용 |  |
 
 #### 2. 채택 포인트
-* 현재 설계를 해치지 않고 적용할 수 있음
-* 
+* 현재 설계의 변경없이 적용할 수 있음
+* 순환참조 해결
+---
+
+>### 적용 코드
+
+* 컨트롤러
+```
+@RestController
+@RequestMapping("/api")
+@RequiredArgsConstructor
+public class CommentController {
+
+  private final CommentMatcherService commentMatcherService;
+
+  @PostMapping("/category/{parentCategoryName}/{childCategoryId}/products/{productId}/comments")
+  public ResponseEntity<CreateCommentResponseDTO> createComment(
+      @PathVariable Long productId,
+      @Valid @RequestBody CreateCommentRequestDTO req,
+      @AuthenticationPrincipal UserDetailsImpl userDetails,
+      @PathVariable Long childCategoryId,
+      @PathVariable String parentCategoryName) {
+
+    CreateCommentResponseDTO res =
+        commentMatcherService.productComment(
+            productId, req, userDetails.getUser(), childCategoryId, parentCategoryName);
+
+    return ResponseEntity.ok(res);
+  }
+```
+
+* Facade 클래스
+```
+@Service
+@Transactional
+@RequiredArgsConstructor
+public class CommentMatcherService {
+
+  private final CommentService commentService;
+  private final ProductService productService;
+  private final CategoryService categoryService;
+
+  public CreateCommentResponseDTO productComment(
+      Long productId,
+      CreateCommentRequestDTO req,
+      User user,
+      Long childCategoryId,
+      String parentCategoryName) {
+
+    CategoryAndProduct result =
+        CheckCategoryAndProduct(productId, childCategoryId, parentCategoryName);
+
+    return commentService.createComment(result.category(), result.product(), user, req);
+  }
+```
+
+* 서브 클래스
+```
+@Service
+@Transactional
+@RequiredArgsConstructor
+public class CommentService {
+
+  private final CommentRepository commentRepository;
+
+  public CreateCommentResponseDTO createComment(
+      Category category, Product product, User user, CreateCommentRequestDTO req) {
+
+    if (category.getId().equals(product.getCategory().getId())) {
+      Comment comment =
+          Comment.builder()
+              .user(user)
+              .content(req.content())
+              .commentLikeCnt(DEFAULT_COMMENT_LIKE_CNT)
+              .product(product)
+              .build();
+
+      Comment saveComment = commentRepository.save(comment);
+
+      return CreateCommentResponseDTO.of(saveComment);
+    } else {
+      throw new GlobalExceptionHandler.CustomException(ErrorCode.SELECT_COMMENT_NOT_MATCH_ORIGIN);
+    }
+  }
+```
 
 >### 관련 고민
 [Service Layer는 몇 개의 Repository를 주입받아야하는가?](https://github.com/BMDK9/TestyPie/wiki/%ED%98%95%EC%8B%9D%EA%B3%BC-%ED%9A%A8%EC%9C%A8%EC%97%90-%EB%8C%80%ED%95%98%EC%97%AC#service-layer%EB%8A%94-%EB%AA%87-%EA%B0%9C%EC%9D%98-repository%EB%A5%BC-%EC%A3%BC%EC%9E%85%EB%B0%9B%EC%95%84%EC%95%BC%ED%95%98%EB%8A%94%EA%B0%80)
