@@ -11,3 +11,5 @@
 
 ### 트러블슈팅
 * [순환참조 해결 : Facade patten](https://github.com/BMDK9/TestyPie/wiki/Facade-patten)
+
+### 궁금증
