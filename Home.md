@@ -4,7 +4,7 @@ https://www.notion.so/TestyPie-e08515313b1945259255dd827b825bc9
 ## 기술적 의사결정
 * [CI/CD](https://github.com/BMDK9/TestyPie/wiki/CI-CD)
 * [Https 적용](https://github.com/BMDK9/TestyPie/wiki/Https-%EC%A0%81%EC%9A%A9)
-* [Record타입 사용](https://github.com/BMDK9/TestyPie/wiki/Record-%ED%83%80%EC%9E%85-%EC%82%AC%EC%9A%A9)
+* [Record타입 사용](https://github.com/BMDK9/TestyPie/wiki/Record-%EC%82%AC%EC%9A%A9(DTO))
 * [CSR vs SSR(미완)](https://github.com/BMDK9/TestyPie/wiki/CSR-vs-SSR)
 
 ## 리팩토링
