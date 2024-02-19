@@ -1,7 +1,7 @@
 # 🧇Https 적용
 ### 1. Https 도입 배경
 * 보안성
-* 향상된 검색 우선 순위
+* 향상된 검색 우선 순위(SEO)
 ---
 ### 2. 적용 방식
 ***1. ACM + AWS Route 53 + AWS Load Balancer(채택)***   
