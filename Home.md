@@ -13,7 +13,7 @@ https://www.notion.so/TestyPie-e08515313b1945259255dd827b825bc9
 * [이미지 Resizing](https://github.com/BMDK9/TestyPie/wiki/%EC%9D%B4%EB%AF%B8%EC%A7%80-Resizing)
 
 ## 트러블슈팅
-* [순환참조 해결 : Facade patten(미완)](https://github.com/BMDK9/TestyPie/wiki/Facade-patten)
+* [순환참조 해결 : Facade patten](https://github.com/BMDK9/TestyPie/wiki/Facade-patten)
 
 ## 궁금증
 * [형식과 효율에 대하여](https://github.com/BMDK9/TestyPie/wiki/%ED%98%95%EC%8B%9D%EA%B3%BC-%ED%9A%A8%EC%9C%A8)
