@@ -10,4 +10,4 @@
 * [이미지 Resizing](https://github.com/BMDK9/TestyPie/wiki/%EC%9D%B4%EB%AF%B8%EC%A7%80-Resizing)
 
 ### 트러블슈팅
-* [순환참조 해결 : Facade patten(미완)](https://github.com/BMDK9/TestyPie/wiki/Facade-patten)
+* [순환참조 해결 : Facade patten](https://github.com/BMDK9/TestyPie/wiki/Facade-patten)
