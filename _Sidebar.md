@@ -13,3 +13,4 @@
 * [순환참조 해결 : Facade patten](https://github.com/BMDK9/TestyPie/wiki/Facade-patten)
 
 ### 궁금증
+* [형식과 효율에 대하여](https://github.com/BMDK9/TestyPie/wiki/%ED%98%95%EC%8B%9D%EA%B3%BC-%ED%9A%A8%EC%9C%A8)
