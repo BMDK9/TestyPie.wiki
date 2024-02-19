@@ -3,7 +3,6 @@
 * [Https 적용](https://github.com/BMDK9/TestyPie/wiki/Https-%EC%A0%81%EC%9A%A9)
 * [Record 타입 사용](https://github.com/BMDK9/TestyPie/wiki/Record-%ED%83%80%EC%9E%85-%EC%82%AC%EC%9A%A9)
 * [CSR vs SSR](https://github.com/BMDK9/TestyPie/wiki/CSR-vs-SSR)
-* [Facade patten](https://github.com/BMDK9/TestyPie/wiki/Facade-patten)
 
 ### 리팩토링
 * [Scheduler 사용](https://github.com/BMDK9/TestyPie/wiki/Scheduler-%ED%99%9C%EC%9A%A9)
@@ -11,4 +10,4 @@
 * [이미지 Resizing](https://github.com/BMDK9/TestyPie/wiki/%EC%9D%B4%EB%AF%B8%EC%A7%80-Resizing)
 
 ### 트러블슈팅
-
+* [순환참조 해결 : Facade patten(미완)](https://github.com/BMDK9/TestyPie/wiki/Facade-patten)
