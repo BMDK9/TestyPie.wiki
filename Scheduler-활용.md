@@ -63,7 +63,5 @@
 * `Like Entity`의 id 값은 Long 타입, @GeneratedValue(strategy = GenerationType.IDENTITY) 전략 채택 중
 * 게시물 조회 시 자동으로 `Like Entity` 생성
 * 오전 3시 false 값의 데이터 삭제
-
-**2. DB의 효율적 사용, 최적화는 어떤 것일까?**
-* 단순히 저장된 데이터의 양의 크기를 적게 유지하면 효율적이고 최적화가 잘 된 것일까?
+* 단순히 저장된 데이터의 양과 크기를 적게 유지하면 효율적이고 최적화가 잘 된 것일까?
 * [관련 고민](https://github.com/BMDK9/TestyPie/wiki/%ED%98%95%EC%8B%9D%EA%B3%BC-%ED%9A%A8%EC%9C%A8%EC%97%90-%EB%8C%80%ED%95%98%EC%97%AC#db%EC%9D%98-%ED%9A%A8%EC%9C%A8%EC%A0%81-%EC%82%AC%EC%9A%A9-%EC%B5%9C%EC%A0%81%ED%99%94%EB%8A%94-%EC%96%B4%EB%96%A4-%EA%B2%83%EC%9D%B8%EA%B0%80)
