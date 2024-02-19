@@ -14,3 +14,5 @@ https://www.notion.so/TestyPie-e08515313b1945259255dd827b825bc9
 
 ## 트러블슈팅
 * [순환참조 해결 : Facade patten(미완)](https://github.com/BMDK9/TestyPie/wiki/Facade-patten)
+
+## 궁금증
