@@ -2,7 +2,6 @@
 * [CI/CD](https://github.com/BMDK9/TestyPie/wiki/CI-CD)
 * [Https 적용](https://github.com/BMDK9/TestyPie/wiki/Https-%EC%A0%81%EC%9A%A9)
 * [Record타입 사용(DTO)](https://github.com/BMDK9/TestyPie/wiki/Record-%EC%82%AC%EC%9A%A9(DTO))
-* [CSR vs SSR](https://github.com/BMDK9/TestyPie/wiki/CSR-vs-SSR)
 
 ### 리팩토링
 * [Scheduler 사용](https://github.com/BMDK9/TestyPie/wiki/Scheduler-%ED%99%9C%EC%9A%A9)
