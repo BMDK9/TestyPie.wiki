@@ -52,12 +52,22 @@
     - 가능한 최적화 된 방법을 찾으려고 함
 
 ---
-### 2. Docker vs S3 + CodeDepoly
+### 2. Docker vs S3 + AWS Code Deploy
 
+> ### Docker
+* EC2 내부 Docker 설치 후 해당 Docker로 Docker Image 다운 후 실행
 
+> ### S3 + AWS code Deploy
+* .jar파일, appspec.yml, deploy.sh를 zip파일로 압축 후 EC2 전송, 실행
 
 ---
-### 3. 결과
+### 3. Docker 채택
+* zip파일로 보낸다면 용량 부족이라는 문제가 해결되지 않을 가능성이 큼
+* S3를 사진 이미지 저장소로 사용하기로 설계
+  - 설계에 어긋남
+
+---
+### 4. 결과
 1. EC2 인스턴스 내부에 `Docker` 설치
 2. 소스코드 `Docker Image Build` 하여 `DockerHub`에 업로드
 3. EC2 인스턴스 내부의 Docker에서 2번에서 작성한 이미지를 다운로드(과정에 GitHub Actions `Secrets`에 작성한 `env파일` 읽음)
