@@ -45,12 +45,25 @@
 
 
 # 🧇CD 파이프라인
+### 1. 배경
+* EC2 프리티어의 경우 메모리 이슈로 .jar 파일을 EC2 그대로 실행 시 서버 다운 될 가능성이 높다는 정보 습득
+  - 프로젝트 초기 단계
+    - 프로젝트의 용량이 더 커질 수 있다고 판단
+    - 가능한 최적화 된 방법을 찾으려고 함
+
+---
+### 2. Docker vs S3 + CodeDepoly
+
+
+
+
+### 3. 결과
 1. EC2 인스턴스 내부에 `Docker` 설치
 2. 소스코드 `Docker Image Build` 하여 `DockerHub`에 업로드
 3. EC2 인스턴스 내부의 Docker에서 2번에서 작성한 이미지를 다운로드(과정에 GitHub Actions `Secrets`에 작성한 `env파일` 읽음)
 4. 다운로드한 이미지를 `컨테이너`로 실행
 
-> ## GitHub Action Script 전문
+> ### GitHub Action Script 전문
 ```
 name: Java CICD
 
