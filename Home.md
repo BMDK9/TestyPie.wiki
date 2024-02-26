@@ -1,8 +1,8 @@
 ## 🧇Testy Pie 브로셔
 https://www.notion.so/TestyPie-e08515313b1945259255dd827b825bc9
 
-## 🧇Testy Pie Read Me
-
+## 🧇Testy Pie READ ME
+https://github.com/BMDK9/TestyPie?tab=readme-ov-file#%EC%A3%BC%EC%9A%94-%EA%B8%B0%EC%88%A0
 
 ## 🧇기술적 의사결정
 * [CI/CD](https://github.com/BMDK9/TestyPie/wiki/CI-CD)
