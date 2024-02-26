@@ -1,6 +1,9 @@
 ## 🧇Testy Pie 브로셔
 https://www.notion.so/TestyPie-e08515313b1945259255dd827b825bc9
 
+## 🧇Testy Pie Read Me
+
+
 ## 🧇기술적 의사결정
 * [CI/CD](https://github.com/BMDK9/TestyPie/wiki/CI-CD)
 * [Https 적용](https://github.com/BMDK9/TestyPie/wiki/Https-%EC%A0%81%EC%9A%A9)
