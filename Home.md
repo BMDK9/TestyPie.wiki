@@ -13,7 +13,7 @@ https://github.com/BMDK9/TestyPie?tab=readme-ov-file#%EC%A3%BC%EC%9A%94-%EA%B8%B
 * [Scheduler 사용](https://github.com/BMDK9/TestyPie/wiki/Scheduler-%ED%99%9C%EC%9A%A9)
 * [Spotless 사용(코드 포맷팅)](https://github.com/BMDK9/TestyPie/wiki/Spotless-%EC%A0%81%EC%9A%A9)
 * [이미지 Resizing](https://github.com/BMDK9/TestyPie/wiki/%EC%9D%B4%EB%AF%B8%EC%A7%80-Resizing)
-* [이미지 업로드 비동기 적용(보류 2024.02.28)](https://github.com/BMDK9/TestyPie/wiki/%EC%9D%B4%EB%AF%B8%EC%A7%80-%EC%97%85%EB%A1%9C%EB%93%9C-%EB%B9%84%EB%8F%99%EA%B8%B0-%EC%A0%81%EC%9A%A9)
+* [이미지 업로드 비동기 적용(2024.02.28 ~ 보류)](https://github.com/BMDK9/TestyPie/wiki/%EC%9D%B4%EB%AF%B8%EC%A7%80-%EC%97%85%EB%A1%9C%EB%93%9C-%EB%B9%84%EB%8F%99%EA%B8%B0-%EC%A0%81%EC%9A%A9)
 * [랜덤 로직(진행중)](https://github.com/BMDK9/TestyPie/wiki/%EB%9E%9C%EB%8D%A4-%EB%A1%9C%EC%A7%81)
 
 ## 🧇트러블슈팅
