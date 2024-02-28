@@ -17,6 +17,7 @@ https://github.com/BMDK9/TestyPie?tab=readme-ov-file#%EC%A3%BC%EC%9A%94-%EA%B8%B
 
 ## 🧇트러블슈팅
 * [순환참조 해결 : Facade patten](https://github.com/BMDK9/TestyPie/wiki/%EC%88%9C%ED%99%98%EC%B0%B8%EC%A1%B0-%ED%95%B4%EA%B2%B0-:-Facade-patten)
+* []
 
 ## 🧇궁금증
 * [형식과 효율에 대하여](https://github.com/BMDK9/TestyPie/wiki/%ED%98%95%EC%8B%9D%EA%B3%BC-%ED%9A%A8%EC%9C%A8%EC%97%90-%EB%8C%80%ED%95%98%EC%97%AC)
