@@ -155,5 +155,5 @@ spring.servlet.multipart.max-file-size= 5MB
 spring.servlet.multipart.max-request-size= 5MB
 ```
 
-**결과 2 : 의도한대로 구현 완료**
+**결과 2 : 리사이징 전 용량이 5MB인 파일의 제한이 되지 않음. 하지만 일단 리사이징이 목표였기 때문에 다른 작업 시작**
 
